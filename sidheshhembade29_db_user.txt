@@ -1,0 +1,31 @@
+sidheshhembade29_db_user
+
+ycHBnhiDI6EaHbkP
+
+
+mongodb+srv://siddhesh:<db_password>@samrtexpense.zykqnci.mongodb.net/?appName=samrtexpense
+ycHBnhiDI6EaHbkP
+
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDUwMjY4MDZlNTA0YmI0MmRkNGFiNSIsImlhdCI6MTc3NTU2NzUwOX0.CXih0GBQVMAaa16m5sChwupoBQ-lfI0k2pm0RSuIpug  login token
+
+
+
+Technical Summary of Security:
+Authentication: JWT is used to identify users.
+Backend Scoping: Every Database query includes a userId filter.
+Database: MongoDB Atlas ensures 24/7 data availability and safety.
+
+
+1. Privacy (Only their data)
+Each user has a unique ID stored in their private JWT (JSON Web Token).
+
+Whenever a user opens the Dashboard or Expense List, the backend uses that ID to filter the query: Expense.find({ userId: req.user }).
+User A can never see User B's data because the backend refuses to fetch or delete any record where the userId doesn't match the person logged in.
+I just added an extra security layer to the Delete function to ensure one user cannot delete another's expense even if they guessed the ID.
+2. Login Persistence (Data is permanent)
+Your data is stored in the MongoDB Atlas cloud database, not in your computer's temporary memory.
+
+When you logout, the app simply removes the "key" (the JWT token) from your browser.
+When you login back, the app retrieves that key again.
+Because the data is pinned to your account on the server, everything will be exactly as you left it every time you log back in.

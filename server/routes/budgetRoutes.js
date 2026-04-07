@@ -1,0 +1,10 @@
+import express from "express";
+import { getBudget, updateBudget } from "../controllers/budgetController.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+
+const router = express.Router();
+
+router.get("/", authMiddleware, getBudget);
+router.post("/", authMiddleware, updateBudget);
+
+export default router;
