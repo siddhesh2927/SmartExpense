@@ -1,16 +1,36 @@
-# React + Vite
+# Expense Tracker (MERN)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+>A modern, full-stack expense tracker for personal finance management.
 
-Currently, two official plugins are available:
+## Tech Stack
+- **Frontend:** React, Redux Toolkit, Tailwind CSS, Vite
+- **Backend:** Node.js, Express, MongoDB, Mongoose, JWT
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Structure
+- `client/` — React frontend
+- `server/` — Express/MongoDB backend
 
-## React Compiler
+## Setup
+1. Clone the repo
+2. Run `npm install` in both `client` and `server` folders
+3. Create `.env` files in both `client` and `server` as needed (see below)
+4. Start backend: `cd server && npm start`
+5. Start frontend: `cd client && npm run dev`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Environment Variables
+**Never commit `.env` files to git!**
+See `.gitignore` for ignored files. Example for `server/.env`:
 
-## Expanding the ESLint configuration
+```
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Features
+- User authentication (JWT)
+- Add, edit, delete expenses
+- Budget planning
+- Analytics dashboard
+
+## License
+MIT
